@@ -1,0 +1,8 @@
+/bin/
+/dist/
+*.sarif
+*.cbom.json
+coverage.out
+.DS_Store
+.idea/
+.vscode/
