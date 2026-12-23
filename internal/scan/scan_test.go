@@ -153,3 +153,23 @@ func write(t *testing.T, path, s string) {
 		t.Fatal(err)
 	}
 }
+
+func TestTLSVersionsNotConfused(t *testing.T) {
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, "modern.conf"), "ssl_protocols TLSv1.2 TLSv1.3;\n")
+	write(t, filepath.Join(dir, "old.conf"), "ssl_protocols TLSv1 TLSv1.2;\n")
+	write(t, filepath.Join(dir, "old11.conf"), "ssl_protocols TLSv1.1 TLSv1.2;\n")
+	res, err := Run(dir, defaultRules(t), Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]bool{}
+	for _, f := range res.Findings {
+		if f.RuleID == "KV-CFG-TLS-OLD" {
+			got[f.File] = true
+		}
+	}
+	if got["modern.conf"] || !got["old.conf"] || !got["old11.conf"] {
+		t.Fatalf("TLS version detection wrong: %v", got)
+	}
+}
