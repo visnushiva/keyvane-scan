@@ -4,11 +4,11 @@
 
 `keyvane-scan` is a free, open-source command-line tool that scans source code, configuration files, certificates and keys for quantum-vulnerable and already-broken cryptography. It produces an inventory you can act on: what is used, where, how risky it is, and what to replace it with under the NIST post-quantum standards.
 
-It runs fully offline. Nothing leaves your machine.
+It runs fully offline. Nothing leaves your machine, and reports never contain your source code: only the file, line, algorithm and rule.
 
 ## Why this matters
 
-Large quantum computers will break RSA, elliptic-curve cryptography (ECDSA, ECDH, Ed25519) and Diffie-Hellman. Encrypted data captured today can be stored and decrypted later ("harvest now, decrypt later"). NIST published the first post-quantum standards in 2024 (FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA), and its draft transition guidance (NIST IR 8547) plans to deprecate quantum-vulnerable algorithms by 2030 and disallow them by 2035.
+Large quantum computers will break RSA, elliptic-curve cryptography (ECDSA, ECDH, Ed25519) and Diffie-Hellman. Encrypted data captured today can be stored and decrypted later ("harvest now, decrypt later"). NIST published the first post-quantum standards in 2024 (FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA), and its transition guidance (NIST IR 8547, final since October 2026) deprecates quantum-vulnerable public-key algorithms after 2030 and disallows them after 2035.
 
 Every migration starts with the same question: **where is cryptography used in our systems?** This tool answers it.
 

@@ -37,7 +37,9 @@ const (
 	KindKey         Kind = "key"         // a public or private key file
 )
 
-// Finding is one occurrence of a cryptographic primitive.
+// Finding is one occurrence of a cryptographic primitive. It records where the
+// occurrence is and which rule matched, never the scanned text itself: source
+// lines can hold secrets, and reports get shared.
 type Finding struct {
 	RuleID      string      `json:"rule_id"`
 	Algorithm   string      `json:"algorithm"`
@@ -47,7 +49,6 @@ type Finding struct {
 	Kind        Kind        `json:"kind"`
 	File        string      `json:"file"`
 	Line        int         `json:"line,omitempty"`
-	Snippet     string      `json:"snippet,omitempty"`
 	KeySize     int         `json:"key_size,omitempty"`
 	Detail      string      `json:"detail,omitempty"`
 	Replacement string      `json:"replacement"`

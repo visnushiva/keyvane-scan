@@ -15,5 +15,6 @@ Design choices:
 
 - **Standard library only.** No third-party dependencies, so the tool is easy to audit and to run in locked-down environments.
 - **Offline.** No network calls of any kind.
+- **No source text in reports.** Findings hold the file, line, algorithm and rule, never the matched line. Tests plant marker strings and fail if any output format contains them.
 - **Rules as data.** Detection logic can be reviewed and extended without changing Go code.
 - **Standard outputs.** SARIF for code-scanning tools, CycloneDX CBOM for asset inventories.

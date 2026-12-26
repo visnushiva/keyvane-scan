@@ -132,19 +132,11 @@ func scanText(file string, data []byte, rs []*rules.Rule) []finding.Finding {
 			out = append(out, finding.Finding{
 				RuleID: r.ID, Algorithm: r.Algorithm, Primitive: r.Primitive, Risk: r.Risk,
 				Severity: r.Severity, Kind: r.Kind, File: file, Line: line,
-				Snippet: snippet(text), Replacement: r.Replacement, References: r.References,
+				Replacement: r.Replacement, References: r.References,
 			})
 		}
 	}
 	return out
-}
-
-func snippet(s string) string {
-	s = strings.TrimSpace(s)
-	if len(s) > 160 {
-		s = s[:157] + "..."
-	}
-	return s
 }
 
 func isBinary(data []byte) bool {
